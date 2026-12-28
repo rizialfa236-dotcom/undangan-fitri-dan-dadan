@@ -1,0 +1,528 @@
+```html
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Pernikahan Fitri & Dadan</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Great Vibes, Playfair Display, Cormorant Garamond, Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ivory: '#FAF8F3',
+                        sage: {
+                            DEFAULT: '#2F4F42',
+                            light: '#416B5A',
+                            dark: '#223A30',
+                            soft: '#EBF0ED'
+                        },
+                        gold: {
+                            DEFAULT: '#C5A059',
+                            light: '#DFC389',
+                            dark: '#9F7D3C'
+                        }
+                    },
+                    fontFamily: {
+                        script: ['"Great Vibes"', 'cursive'],
+                        display: ['"Playfair Display"', 'serif'],
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Montserrat"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Background pattern geometris Islami sangat halus */
+        .bg-islamic-pattern {
+            background-color: #FAF8F3;
+            background-image: radial-gradient(#C5A059 0.5px, transparent 0.5px), radial-gradient(#C5A059 0.5px, #FAF8F3 0.5px);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+            background-blend-mode: multiply;
+        }
+        .bg-islamic-overlay {
+            background: rgba(250, 248, 243, 0.94);
+        }
+
+        /* Bingkai Arch / Lengkung Islami */
+        .arch-frame {
+            border-top-left-radius: 9999px;
+            border-top-right-radius: 9999px;
+        }
+
+        /* Transisi animasi buka cover */
+        #cover-overlay {
+            transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.8s ease;
+        }
+        #cover-overlay.cover-hidden {
+            transform: translateY(-100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Reveal animation saat scroll */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Mengunci scroll saat cover masih tertutup */
+        body.no-scroll {
+            overflow: hidden;
+            height: 100vh;
+        }
+    </style>
+</head>
+<body class="bg-[#EDE9DF] text-sage font-sans antialiased no-scroll selection:bg-sage selection:text-ivory">
+
+    <!-- ==========================================
+         1. HALAMAN COVER / PEMBUKA
+         ========================================== -->
+    <div id="cover-overlay" class="fixed inset-0 z-50 flex items-center justify-center bg-sage text-ivory px-4 py-8">
+        <!-- Bingkai Arch Luar -->
+        <div class="relative w-full max-w-md h-full max-h-[760px] border border-gold/50 arch-frame flex flex-col items-center justify-between p-8 text-center shadow-2xl bg-gradient-to-b from-sage-dark via-sage to-sage-dark">
+            <!-- Bingkai Arch Dalam -->
+            <div class="absolute inset-3 border border-gold/30 arch-frame pointer-events-none"></div>
+
+            <!-- Ornamen Atas -->
+            <div class="pt-6 z-10 flex flex-col items-center">
+                <!-- Ikon Ornamen Islami SVG Minimalis -->
+                <svg class="w-10 h-10 text-gold mb-3 opacity-90" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.2">
+                    <path d="M32 6 L37 22 L54 22 L40 32 L45 48 L32 38 L19 48 L24 32 L10 22 L27 22 Z" opacity="0.4"/>
+                    <circle cx="32" cy="32" r="22" stroke-dasharray="3 3"/>
+                    <path d="M32 14 C36 24, 40 28, 50 32 C40 36, 36 40, 32 50 C28 40, 24 36, 14 32 C24 28, 28 24, 32 14 Z"/>
+                </svg>
+                <p class="text-[11px] tracking-[0.3em] uppercase text-gold-light font-medium">The Wedding of</p>
+            </div>
+
+            <!-- Nama Mempelai -->
+            <div class="z-10 my-auto py-4">
+                <h1 class="font-script text-6xl sm:text-7xl text-gold-light drop-shadow-sm leading-tight">
+                    Fitri &amp; Dadan
+                </h1>
+                <div class="flex items-center justify-center gap-3 mt-4">
+                    <span class="h-px w-10 bg-gold/60"></span>
+                    <p class="font-serif text-lg tracking-widest text-ivory/90">16 . 01 . 2027</p>
+                    <span class="h-px w-10 bg-gold/60"></span>
+                </div>
+            </div>
+
+            <!-- Sapaan Tamu Dinamis & Tombol Buka -->
+            <div class="z-10 w-full max-w-xs pb-4">
+                <p class="text-xs text-ivory/80 font-light mb-1">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+                <div class="bg-sage-dark/60 border border-gold/40 rounded-xl px-4 py-3 mb-6 backdrop-blur-sm">
+                    <p id="guest-name-display" class="font-serif text-xl font-semibold text-gold-light tracking-wide">
+                        Tamu Undangan
+                    </p>
+                </div>
+
+                <button id="open-invitation-btn" type="button" class="group relative inline-flex items-center justify-center gap-2 w-full py-3.5 px-6 rounded-full bg-gold hover:bg-gold-light text-sage-dark font-semibold text-sm tracking-wider uppercase shadow-lg transition-all duration-300 active:scale-95">
+                    <svg class="w-4 h-4 transition-transform group-hover:-translate-y-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                    </svg>
+                    Buka Undangan
+                </button>
+                <p class="text-[10px] text-ivory/50 mt-3 italic">Mohon maaf apabila ada kesalahan penulisan nama &amp; gelar</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         KONTAINER UTAMA UNDANGAN (MOBILE-FIRST)
+         ========================================== -->
+    <main class="max-w-md mx-auto min-h-screen bg-islamic-pattern shadow-2xl relative overflow-x-hidden">
+        <div class="bg-islamic-overlay min-h-screen">
+
+            <!-- ==========================================
+                 2. AYAT PEMBUKA (BISMILLAH & AR-RUM 21)
+                 ========================================== -->
+            <section class="relative px-6 pt-14 pb-12 text-center border-b border-gold/20">
+                <!-- Ornamen Daun Zaitun Atas -->
+                <div class="fade-in-up flex justify-center mb-4">
+                    <svg class="w-24 h-8 text-gold" viewBox="0 0 120 32" fill="none" stroke="currentColor" stroke-width="1.2">
+                        <path d="M10 16 H48 M72 16 H110" stroke-linecap="round" opacity="0.6"/>
+                        <path d="M60 4 C64 12, 68 12, 72 16 C68 20, 64 20, 60 28 C56 20, 52 20, 48 16 C52 12, 56 12, 60 4 Z"/>
+                        <circle cx="60" cy="16" r="2.5" fill="currentColor"/>
+                    </svg>
+                </div>
+
+                <div class="fade-in-up">
+                    <p class="font-serif text-3xl text-sage font-semibold tracking-wide mb-2" dir="rtl" lang="ar">
+                        بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ
+                    </p>
+                    <p class="font-display italic text-sm text-gold-dark mb-6">
+                        Assalamu'alaikum Warahmatullahi Wabarakatuh
+                    </p>
+
+                    <div class="bg-white/70 border border-gold/30 rounded-2xl p-6 shadow-sm">
+                        <p class="font-serif text-[17px] leading-relaxed text-sage/90 italic">
+                            &ldquo;Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.&rdquo;
+                        </p>
+                        <p class="mt-4 text-xs font-semibold tracking-[0.2em] uppercase text-gold-dark">
+                            — QS. Ar-Rum : 21 —
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 3. PROFIL MEMPELAI (FITRI & DADAN)
+                 ========================================== -->
+            <section id="mempelai" class="px-6 py-14 text-center border-b border-gold/20">
+                <div class="fade-in-up mb-10">
+                    <p class="text-[11px] uppercase tracking-[0.25em] text-gold-dark font-medium mb-2">Mempelai</p>
+                    <p class="text-xs leading-relaxed text-sage/80 max-w-xs mx-auto">
+                        Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami:
+                    </p>
+                </div>
+
+                <!-- Mempelai Wanita -->
+                <div class="fade-in-up relative mx-auto max-w-[280px] p-6 border border-gold/40 arch-frame bg-white/60 shadow-sm">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-sage-soft border border-gold/40 flex items-center justify-center">
+                        <!-- Inisial / Monogram Minimalis -->
+                        <span class="font-script text-3xl text-sage">F</span>
+                    </div>
+                    <h2 class="font-script text-5xl text-gold-dark mb-1">Fitri</h2>
+                    <!-- TODO: Edit Nama Lengkap Mempelai Wanita di bawah ini -->
+                    <p class="font-display font-semibold text-base text-sage mb-2">
+                        Fitri [Fitriani]
+                    </p>
+                    <p class="text-[11px] text-sage/75 leading-relaxed">
+                        Putri dari Bapak [Sohril]<br>
+                        &amp; Ibu [Emah]
+                    </p>
+                </div>
+
+                <!-- Simbol Dan (&) -->
+                <div class="fade-in-up my-6 flex items-center justify-center gap-4">
+                    <span class="h-px w-12 bg-gold/40"></span>
+                    <span class="font-script text-5xl text-gold">&amp;</span>
+                    <span class="h-px w-12 bg-gold/40"></span>
+                </div>
+
+                <!-- Mempelai Pria -->
+                <div class="fade-in-up relative mx-auto max-w-[280px] p-6 border border-gold/40 arch-frame bg-white/60 shadow-sm">
+                    <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-sage-soft border border-gold/40 flex items-center justify-center">
+                        <!-- Inisial / Monogram Minimalis -->
+                        <span class="font-script text-3xl text-sage">D</span>
+                    </div>
+                    <h2 class="font-script text-5xl text-gold-dark mb-1">Dadan</h2>
+                    <!-- TODO: Edit Nama Lengkap Mempelai Pria di bawah ini -->
+                    <p class="font-display font-semibold text-base text-sage mb-2">
+                        Dadan [Asep Romadhon]
+                    </p>
+                    <p class="text-[11px] text-sage/75 leading-relaxed">
+                        Putra dari Bapak [Samsudin]<br>
+                        &amp; Ibu [Mulyati]
+                    </p>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 4. DETAIL ACARA & COUNTDOWN TIMER
+                 ========================================== -->
+            <section id="acara" class="px-6 py-14 text-center bg-sage text-ivory relative overflow-hidden">
+                <!-- Ornamen background tipis -->
+                <div class="absolute -top-12 -right-12 w-40 h-40 rounded-full border border-gold/15 pointer-events-none"></div>
+                <div class="absolute -bottom-12 -left-12 w-40 h-40 rounded-full border border-gold/15 pointer-events-none"></div>
+
+                <div class="fade-in-up relative z-10">
+                    <p class="text-[11px] uppercase tracking-[0.25em] text-gold-light font-medium mb-1">Rangkaian Acara</p>
+                    <h3 class="font-display italic text-3xl text-ivory mb-2">Save The Date</h3>
+                    <p class="font-serif text-lg text-gold-light mb-8">Sabtu, 16 Januari 2027</p>
+
+                    <!-- Countdown Timer -->
+                    <div class="grid grid-cols-4 gap-2.5 max-w-xs mx-auto mb-10">
+                        <div class="bg-sage-dark/80 border border-gold/40 rounded-xl py-3 px-1 shadow-inner">
+                            <div id="cd-days" class="font-display text-2xl font-semibold text-gold-light">00</div>
+                            <div class="text-[10px] uppercase tracking-wider text-ivory/75 mt-1">Hari</div>
+                        </div>
+                        <div class="bg-sage-dark/80 border border-gold/40 rounded-xl py-3 px-1 shadow-inner">
+                            <div id="cd-hours" class="font-display text-2xl font-semibold text-gold-light">00</div>
+                            <div class="text-[10px] uppercase tracking-wider text-ivory/75 mt-1">Jam</div>
+                        </div>
+                        <div class="bg-sage-dark/80 border border-gold/40 rounded-xl py-3 px-1 shadow-inner">
+                            <div id="cd-minutes" class="font-display text-2xl font-semibold text-gold-light">00</div>
+                            <div class="text-[10px] uppercase tracking-wider text-ivory/75 mt-1">Menit</div>
+                        </div>
+                        <div class="bg-sage-dark/80 border border-gold/40 rounded-xl py-3 px-1 shadow-inner">
+                            <div id="cd-seconds" class="font-display text-2xl font-semibold text-gold-light">00</div>
+                            <div class="text-[10px] uppercase tracking-wider text-ivory/75 mt-1">Detik</div>
+                        </div>
+                    </div>
+
+                    <!-- Kartu Akad & Resepsi -->
+                    <div class="space-y-5 text-center">
+                        <!-- Akad Nikah -->
+                        <div class="bg-ivory text-sage rounded-2xl p-6 border-2 border-gold/40 shadow-lg">
+                            <div class="w-10 h-10 mx-auto mb-3 rounded-full bg-sage-soft flex items-center justify-center text-gold-dark">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.6">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <h4 class="font-display text-2xl font-semibold text-sage mb-1">Akad Nikah</h4>
+                            <p class="text-xs font-medium text-gold-dark uppercase tracking-widest mb-3">Sabtu, 16 Januari 2027</p>
+                            <p class="font-serif text-xl font-bold text-sage mb-3">08.00 – 10.00 WIB</p>
+                            <div class="h-px w-16 bg-gold/30 mx-auto mb-3"></div>
+                            <p class="text-xs text-sage/80 leading-relaxed">
+                                Kp. Babakan RT. 02/03,<br>
+                                Kec. Rangkasbitung, Kab. Lebak, Banten
+                            </p>
+                        </div>
+
+                        <!-- Resepsi -->
+                        <div class="bg-ivory text-sage rounded-2xl p-6 border-2 border-gold/40 shadow-lg">
+                            <div class="w-10 h-10 mx-auto mb-3 rounded-full bg-sage-soft flex items-center justify-center text-gold-dark">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.6">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                                </svg>
+                            </div>
+                            <h4 class="font-display text-2xl font-semibold text-sage mb-1">Resepsi</h4>
+                            <p class="text-xs font-medium text-gold-dark uppercase tracking-widest mb-3">Sabtu, 16 Januari 2027</p>
+                            <p class="font-serif text-xl font-bold text-sage mb-3">11.00 WIB – Selesai</p>
+                            <div class="h-px w-16 bg-gold/30 mx-auto mb-3"></div>
+                            <p class="text-xs text-sage/80 leading-relaxed">
+                                Kp. Babakan RT. 02/03,<br>
+                                Kec. Rangkasbitung, Kab. Lebak, Banten
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 5. Tombol Google Maps -->
+                    <div class="mt-8">
+                        <a href="https://www.google.com/maps/search/?api=1&query=Kp.+Babakan+RT.+02%2F03+Rangkasbitung+Lebak+Banten"
+                           target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center gap-2 w-full py-3.5 px-6 rounded-full bg-gold hover:bg-gold-light text-sage-dark font-semibold text-sm tracking-wide shadow-lg transition-all duration-300 active:scale-95">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                            Lihat Lokasi (Google Maps)
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==========================================
+                 6. RSVP VIA WHATSAPP
+                 ========================================== -->
+            <section id="rsvp" class="px-6 py-14 border-b border-gold/20">
+                <div class="fade-in-up text-center mb-8">
+                    <p class="text-[11px] uppercase tracking-[0.25em] text-gold-dark font-medium mb-1">Konfirmasi Kehadiran</p>
+                    <h3 class="font-display italic text-3xl text-sage mb-2">RSVP</h3>
+                    <p class="text-xs text-sage/80 leading-relaxed max-w-xs mx-auto">
+                        Merupakan suatu kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.
+                    </p>
+                </div>
+
+                <form id="rsvp-form" class="fade-in-up bg-white/80 border border-gold/40 rounded-2xl p-6 shadow-sm space-y-4">
+                    <div>
+                        <label for="rsvp-name" class="block text-xs font-medium text-sage mb-1.5">Nama Lengkap</label>
+                        <input type="text" id="rsvp-name" required placeholder="Masukkan nama Anda"
+                               class="w-full px-4 py-2.5 rounded-xl border border-gold/40 bg-ivory text-sm text-sage focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage transition">
+                    </div>
+
+                    <div>
+                        <label for="rsvp-status" class="block text-xs font-medium text-sage mb-1.5">Konfirmasi Kehadiran</label>
+                        <select id="rsvp-status"
+                                class="w-full px-4 py-2.5 rounded-xl border border-gold/40 bg-ivory text-sm text-sage focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage transition">
+                            <option value="Hadir">Insya Allah, Hadir</option>
+                            <option value="Berhalangan">Mohon maaf, Berhalangan</option>
+                        </select>
+                    </div>
+
+                    <div id="guest-count-wrapper">
+                        <label for="rsvp-guests" class="block text-xs font-medium text-sage mb-1.5">Jumlah Tamu</label>
+                        <select id="rsvp-guests"
+                                class="w-full px-4 py-2.5 rounded-xl border border-gold/40 bg-ivory text-sm text-sage focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage transition">
+                            <option value="1 Orang">1 Orang</option>
+                            <option value="2 Orang">2 Orang</option>
+                            <option value="3 Orang">3 Orang</option>
+                            <option value="4 Orang">4 Orang / Keluarga</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="rsvp-note" class="block text-xs font-medium text-sage mb-1.5">Ucapan &amp; Doa (Opsional)</label>
+                        <textarea id="rsvp-note" rows="2" placeholder="Tuliskan doa restu untuk Fitri & Dadan..."
+                                  class="w-full px-4 py-2.5 rounded-xl border border-gold/40 bg-ivory text-sm text-sage focus:outline-none focus:ring-2 focus:ring-sage/30 focus:border-sage transition resize-none"></textarea>
+                    </div>
+
+                    <button type="submit"
+                            class="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-full bg-sage hover:bg-sage-light text-ivory font-medium text-sm tracking-wide shadow-md transition-all duration-300 active:scale-95">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                        </svg>
+                        Kirim Konfirmasi via WhatsApp
+                    </button>
+                </form>
+                <p class="text-[10px] text-center text-sage/60 mt-3">
+                    *Pastikan Anda telah mengganti nomor WhatsApp di bagian kode script sebelum disebar.
+                </p>
+            </section>
+
+            <!-- ==========================================
+                 7. PENUTUP & DOA
+                 ========================================== -->
+            <footer class="px-6 pt-12 pb-16 text-center">
+                <div class="fade-in-up">
+                    <p class="text-xs leading-relaxed text-sage/85 max-w-xs mx-auto mb-6">
+                        Atas kehadiran serta doa restu Bapak/Ibu/Saudara/i, kami mengucapkan terima kasih yang sebesar-besarnya. Semoga Allah SWT membalas segala kebaikan Anda.
+                    </p>
+                    <p class="font-display italic text-sm text-gold-dark mb-6">
+                        Wassalamu'alaikum Warahmatullahi Wabarakatuh
+                    </p>
+                    <p class="text-[11px] uppercase tracking-[0.25em] text-sage/60 mb-1">Kami yang berbahagia,</p>
+                    <h2 class="font-script text-5xl text-sage mb-6">Fitri &amp; Dadan</h2>
+
+                    <div class="flex items-center justify-center gap-3 opacity-60">
+                        <span class="h-px w-10 bg-gold"></span>
+                        <svg class="w-4 h-4 text-gold" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/>
+                        </svg>
+                        <span class="h-px w-10 bg-gold"></span>
+                    </div>
+                </div>
+            </footer>
+
+        </div>
+    </main>
+
+    <!-- ==========================================
+         JAVASCRIPT LOGIKA INTERAKTIF
+         ========================================== -->
+    <script>
+        // TODO: Ganti nomor WhatsApp tujuan di bawah ini (gunakan format 628..., tanpa tanda + atau spasi)
+        const WHATSAPP_NUMBER = "628XXXXXXXXXX";
+
+        document.addEventListener("DOMContentLoaded", function () {
+            // 1. Ambil nama tamu dinamis dari parameter URL (?to=Nama+Tamu)
+            const urlParams = new URLSearchParams(window.location.search);
+            const guestName = urlParams.get("to");
+            const guestDisplay = document.getElementById("guest-name-display");
+            const rsvpNameInput = document.getElementById("rsvp-name");
+
+            if (guestName && guestName.trim() !== "") {
+                const decodedName = guestName.trim();
+                guestDisplay.textContent = decodedName;
+                if (rsvpNameInput) {
+                    rsvpNameInput.value = decodedName;
+                }
+            }
+
+            // 2. Logika tombol Buka Undangan
+            const openBtn = document.getElementById("open-invitation-btn");
+            const coverOverlay = document.getElementById("cover-overlay");
+
+            openBtn.addEventListener("click", function () {
+                coverOverlay.classList.add("cover-hidden");
+                document.body.classList.remove("no-scroll");
+                // Trigger observer agar elemen atas langsung terlihat
+                setTimeout(checkVisibility, 250);
+            });
+
+            // 3. Countdown Timer menuju Sabtu, 16 Januari 2027 08:00 WIB
+            const targetDate = new Date("2027-01-16T08:00:00+07:00").getTime();
+
+            function updateCountdown() {
+                const now = new Date().getTime();
+                const distance = targetDate - now;
+
+                const daysEl = document.getElementById("cd-days");
+                const hoursEl = document.getElementById("cd-hours");
+                const minutesEl = document.getElementById("cd-minutes");
+                const secondsEl = document.getElementById("cd-seconds");
+
+                if (distance <= 0) {
+                    daysEl.textContent = "00";
+                    hoursEl.textContent = "00";
+                    minutesEl.textContent = "00";
+                    secondsEl.textContent = "00";
+                    return;
+                }
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                daysEl.textContent = String(days).padStart(2, "0");
+                hoursEl.textContent = String(hours).padStart(2, "0");
+                minutesEl.textContent = String(minutes).padStart(2, "0");
+                secondsEl.textContent = String(seconds).padStart(2, "0");
+            }
+
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+
+            // 4. Sembunyikan pilihan jumlah tamu jika memilih "Berhalangan"
+            const statusSelect = document.getElementById("rsvp-status");
+            const countWrapper = document.getElementById("guest-count-wrapper");
+
+            statusSelect.addEventListener("change", function () {
+                if (this.value === "Berhalangan") {
+                    countWrapper.style.display = "none";
+                } else {
+                    countWrapper.style.display = "block";
+                }
+            });
+
+            // 5. Submit Form RSVP langsung ke WhatsApp
+            const rsvpForm = document.getElementById("rsvp-form");
+            rsvpForm.addEventListener("submit", function (e) {
+                e.preventDefault();
+
+                const name = document.getElementById("rsvp-name").value.trim();
+                const status = document.getElementById("rsvp-status").value;
+                const guests = document.getElementById("rsvp-guests").value;
+                const note = document.getElementById("rsvp-note").value.trim();
+
+                let message = `Assalamu'alaikum Fitri & Dadan,\nSaya *${name}* ingin mengonfirmasi kehadiran di acara pernikahan pada 16 Januari 2027.\n\n• Status: *${status}*`;
+                if (status === "Hadir") {
+                    message += `\n• Jumlah Tamu: *${guests}*`;
+                }
+                if (note !== "") {
+                    message += `\n\nDoa/Ucapan:\n"${note}"`;
+                }
+
+                const encodedMessage = encodeURIComponent(message);
+                const waUrl = `https://wa.me/${083891573956}?text=${encodedMessage}`;
+                window.open(waUrl, "_blank", "noopener,noreferrer");
+            });
+
+            // 6. Animasi Fade-in saat scroll
+            const animatedElements = document.querySelectorAll(".fade-in-up");
+
+            function checkVisibility() {
+                const triggerBottom = window.innerHeight * 0.9;
+                animatedElements.forEach(el => {
+                    const boxTop = el.getBoundingClientRect().top;
+                    if (boxTop < triggerBottom) {
+                        el.classList.add("visible");
+                    }
+                });
+            }
+
+            window.addEventListener("scroll", checkVisibility);
+        });
+    </script>
+</body>
+</html>
+```
